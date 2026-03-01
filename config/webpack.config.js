@@ -43,6 +43,7 @@ const babelRuntimeEntryHelpers = require.resolve(
 const babelRuntimeRegenerator = require.resolve('@babel/runtime/regenerator', {
   paths: [babelRuntimeEntry],
 });
+const reactSourcePath = path.resolve(paths.appSrc, 'react');
 
 // Some apps do not need the benefits of saving a web request, so not inlining the chunk
 // makes for a smoother build process.
@@ -313,6 +314,34 @@ module.exports = function (webpackEnv) {
         // Support React Native Web
         // https://www.smashingmagazine.com/2016/08/a-glimpse-into-the-future-with-react-native-for-web/
         'react-native': 'react-native-web',
+        // Point React imports at the local source for debugging.
+        react: path.join(reactSourcePath, 'packages', 'react'),
+        'react/jsx-runtime': path.join(
+          reactSourcePath,
+          'packages',
+          'react',
+          'jsx-runtime.js'
+        ),
+        'react/jsx-dev-runtime': path.join(
+          reactSourcePath,
+          'packages',
+          'react',
+          'jsx-dev-runtime.js'
+        ),
+        'react-dom': path.join(reactSourcePath, 'packages', 'react-dom'),
+        'react-dom/client': path.join(
+          reactSourcePath,
+          'packages',
+          'react-dom',
+          'client.js'
+        ),
+        'react-dom/server': path.join(
+          reactSourcePath,
+          'packages',
+          'react-dom',
+          'server.browser.js'
+        ),
+        scheduler: path.join(reactSourcePath, 'packages', 'scheduler'),
         // Allows for better profiling with ReactDevTools
         ...(isEnvProductionProfile && {
           'react-dom$': 'react-dom/profiling',
